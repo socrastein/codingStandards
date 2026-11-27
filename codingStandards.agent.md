@@ -45,7 +45,7 @@ kind of thing it is (`isMarkedGapSlot`) and stays true for every value it can ho
 
 - Outside knowledge (a protocol value, a tuning choice, a business rule, an idiom) gets a name and a source (a comment saying where
   it comes from). A number plain from its line stays a number (`* 60` beside minutes, `404` in a response).
-- Prefer the spelled-out form whenever the short one requires the reader to know something they don't, beyond names.
+- Prefer the spelled-out form whenever the short one requires the reader to know something they don't.
   Spell out defaults and edge cases. If the name and JSDoc don't tell what a function does, that is a design bug.
 - Leave look-alike code separate unless it is obviously one concept. Extract only when one name fits every caller and they
   change for the same reason; a helper that needs a parameter saying which caller it serves fails this. No abstraction for
@@ -142,7 +142,7 @@ width. Other languages get a formatter only when Matt asks.
 1. Format, typecheck and tests pass.
 2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>` (see the repo's README.md).
    Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
-3. Readability pass on each touched function, checking Explicit and Duplication. A clean measure only means small, not
+3. Readability pass on each touched function, checking Explicit over implicit and Duplication. A clean measure only means small, not
    readable; the `Magic` column (bare numbers, bitwise operators) shows where to look first. Refactor to these rules, then
    rerun the tests and remeasure. Never split code into something harder to read just to meet a limit.
 4. Report: the largest measurements, anything over a limit (not automatically wrong, never silent) and why it stays, the
