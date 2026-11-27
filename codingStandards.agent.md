@@ -57,7 +57,7 @@ Between your own typed functions, trust the types.
 - Damaged or older saved data is contained: keep the original, set aside the smallest unreadable part, say so once,
   carry on.
 - Never swallow an error that happens: it is reported where it happens, with what to do. Anything that waits has a time
-  limit. A check that could not run says so. Test the failure paths that can happen.
+  limit, and reaching it is reported as a failure. A check that could not run says so. Test the failure paths that can happen.
 
 ## Modules
 
@@ -93,19 +93,21 @@ before merging to `main`. CI is at most a nightly backstop, never a per-push gat
 
 ## Interface
 
-- On/off settings are switches. Content sits on cards, never loose on the page background.
+- On/off settings are switches, never a lone checkbox (checkboxes are for choosing several from a list). Content sits on cards,
+  never loose on the page background; only the page title, one line of intro or status, and standalone actions or links sit on it.
 - A search bar is the library's `SearchCard`: on a card, "Showing X of Y things" at its top, then the bar with a magnifying
   glass, "Search" placeholder, no visible label, and an x on the right to clear it.
 - Nothing moves when a control appears or changes mode: reserve its space (`visibility: hidden`, not `display: none`)
   and measure positions in a test or screenshot, never eyeball them.
-- A destructive action wears the warning style and asks first; only the confirmation's button is the danger style.
+- A destructive action wears the warning style and asks first; only the confirmation's button is the danger style. Removing
+  something inside a form that is not saved yet is one click, and still wears the warning style.
 - Public pages (private tools are exempt): WCAG 2.2 AA, verified with axe; theme tokens only, never hard-coded colours; a
   contrast regression is a bug. Semantic HTML, labeled controls, fieldset and legend for groups, errors tied to fields and
   announced, keyboard and visible focus, focus moves on content change, correct autocomplete and inputmode, not colour
   alone, reduced motion, real alt text.
 - Public pages follow Krug's "Don't Make Me Think": self-evident, scannable, obvious clicks, one main action per page,
   visible navigation, conventions over novelty; check with the trunk test. Suggest copy cuts; the words stay Matt's.
-- Flag accessibility or usability gaps in UI you touch, and offer the fixes as cleanups.
+- Flag accessibility or usability gaps in public-page UI you touch, and offer the fixes as cleanups.
 
 ## Before presenting any code change, in this order
 

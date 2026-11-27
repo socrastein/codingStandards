@@ -1,64 +1,73 @@
-import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
+import { agentEditionProblem } from "./agentEditionCheck.js";
 
-/** The repo root: the agent edition and the full text sit there, and git commands run there. */
-const repoRoot = `${fileURLToPath(new URL("..", import.meta.url))}`;
+/** The repo root, where the real agent edition and full text sit. */
+const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
-/** The marker line the agent edition carries: the commit of codingStandards.md it was last edited from. */
-const sourceCommitPattern = /as of commit ([0-9a-f]{40})\b/;
+/** Temp repos made by the tests, removed after each. */
+/** @type {string[]} */
+const tempFolders = [];
 
-/**
- * The recorded source commit.
- * @returns {string} the full commit hash
- * @throws {Error} naming the expected marker, when the agent edition has none
- */
-function readRecordedCommit() {
-  const agentEdition = readFileSync(`${repoRoot}codingStandards.agent.md`, "utf8");
-  const commit = sourceCommitPattern.exec(agentEdition)?.[1];
-  if (commit === undefined) {
-    throw new Error(
-      "codingStandards.agent.md has no source marker. Expected a comment: <!-- Edited by hand from codingStandards.md as of commit <40-character hash>. -->",
-    );
-  }
-  return commit;
-}
+afterEach(() => {
+  for (const folder of tempFolders.splice(0)) rmSync(folder, { recursive: true, force: true });
+});
 
 /**
- * Runs git in the repo root.
- * @returns {number} git's exit status
- * @throws {Error} when git cannot start or times out (the check could not run)
+ * A temp git repo with a committed full text, and an agent edition recording that commit (or the given marker text).
+ * @param {(commit: string) => string} markerFor the agent edition's text, given the full text's commit
+ * @returns {string} the repo folder
  */
-function gitStatus(/** @type {string[]} */ args) {
-  const result = spawnSync("git", args, { cwd: repoRoot, encoding: "utf8", timeout: 20_000 });
-  if (result.status === null)
-    throw new Error(`git ${args.join(" ")} could not run: ${result.error?.message ?? "no exit status"}`);
-  return result.status;
+function makeRepo(markerFor) {
+  const folder = mkdtempSync(path.join(tmpdir(), "agent-edition-"));
+  tempFolders.push(folder);
+  const git = (/** @type {string[]} */ ...args) => execFileSync("git", args, { cwd: folder, encoding: "utf8" }).trim();
+  git("init", "-q");
+  writeFileSync(path.join(folder, "codingStandards.md"), "Full text.\n");
+  git("add", "codingStandards.md");
+  git("-c", "user.name=test", "-c", "user.email=test@example.com", "commit", "-q", "-m", "Full text");
+  writeFileSync(path.join(folder, "codingStandards.agent.md"), markerFor(git("rev-parse", "HEAD")));
+  return folder;
 }
 
-describe("the agent edition of the standards", () => {
-  it("records the full commit of codingStandards.md it was edited from", () => {
-    expect(readRecordedCommit()).toMatch(/^[0-9a-f]{40}$/);
+const recordsCommit = (/** @type {string} */ commit) => `<!-- Edited by hand as of commit ${commit}. -->\nShort.\n`;
+
+describe("agentEditionProblem", () => {
+  it("finds nothing wrong when the full text is as it was at the recorded commit", () => {
+    expect(agentEditionProblem(makeRepo(recordsCommit))).toBeUndefined();
   });
 
-  it("names a commit that exists in this repo", () => {
-    const recorded = readRecordedCommit();
-    // Any nonzero status (128 for an unknown hash) means the commit is not there.
-    expect(gitStatus(["cat-file", "-e", `${recorded}^{commit}`]), `commit ${recorded} is not in this repo's history`).toBe(0);
+  it("says the edition may be stale, naming the diff to read, when the full text changed in a commit", () => {
+    const folder = makeRepo(recordsCommit);
+    writeFileSync(path.join(folder, "codingStandards.md"), "Full text, changed.\n");
+    const problem = agentEditionProblem(folder);
+    expect(problem).toContain("may be stale");
+    expect(problem).toContain("git diff");
   });
 
-  it("is as new as codingStandards.md, committed or not", () => {
-    const recorded = readRecordedCommit();
-    // `git diff --quiet` exits 1 when the file differs from the recorded commit's copy, and above 1 when git fails.
-    const status = gitStatus(["diff", "--quiet", recorded, "--", "codingStandards.md"]);
-    expect(
-      status,
-      [
-        `codingStandards.md differs from its copy at commit ${recorded} (or git failed), so codingStandards.agent.md may be stale.`,
-        `See what changed: git diff ${recorded} -- codingStandards.md`,
-        "Then follow the update checklist in README.md and record the new commit in the agent edition's first comment.",
-      ].join("\n"),
-    ).toBe(0);
+  it("says the same for a change not yet committed", () => {
+    const folder = makeRepo(recordsCommit);
+    writeFileSync(path.join(folder, "codingStandards.md"), "Not committed yet.\n");
+    expect(agentEditionProblem(folder)).toContain("may be stale");
+  });
+
+  it("says the marker is missing, with the expected form", () => {
+    expect(agentEditionProblem(makeRepo(() => "Short.\n"))).toContain("no source marker");
+  });
+
+  it("says a recorded commit that is not in the history is not there, not that the text is stale", () => {
+    const problem = agentEditionProblem(makeRepo(() => recordsCommit("0".repeat(40))));
+    expect(problem).toContain("not in this repo's history");
+    expect(problem).not.toContain("stale");
+  });
+});
+
+describe("the real agent edition", () => {
+  it("is as new as the real codingStandards.md, committed or not", () => {
+    expect(agentEditionProblem(repoRoot)).toBeUndefined();
   });
 });
