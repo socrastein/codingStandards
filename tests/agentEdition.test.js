@@ -9,8 +9,10 @@ import { agentEditionProblem } from "./agentEditionCheck.js";
 /** The repo root, where the real agent edition and full text sit. */
 const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
-/** Temp repos made by the tests, removed after each. */
-/** @type {string[]} */
+/**
+ * Temp repos made by the tests, removed after each.
+ * @type {string[]}
+ */
 const tempFolders = [];
 
 afterEach(() => {

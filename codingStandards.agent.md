@@ -6,7 +6,7 @@ The short form of `~/repos/codingStandards/codingStandards.md`, for a coding age
 reasoning. The full text is the source of truth; when a rule here is unclear, read it there (and `exemplars.md` beside it).
 
 Goal: code Matt can read top to bottom in six months without opening anything else. Clear beats short.
-Priority when rules conflict: readable > explicit > small functions > DRY > performance.
+Priority when rules conflict: readable > explicit > small functions > DRY > performance (only where measured to matter).
 The reader: fluent in JS/TS, Vue, Node, SQL and Python, knows the business, has forgotten this code's decisions. Explain
 decisions, business rules, outside knowledge and surprises; never the language, common idioms or what a name already says.
 
@@ -14,7 +14,7 @@ decisions, business rules, outside knowledge and surprises; never the language, 
 
 - One task at one level of abstraction. If describing it needs "and" or "or", split it. Split only when the pieces get
   names that say more than their code; a short sequence that reads straight through stays together.
-- Limits, as the measure tool reports them (see "Before presenting"): 20 lines of code, cognitive complexity 10 (its count
+- Limits, as the measure tool reports them (see "Before presenting"): 20 lines of code (no blanks or comments), cognitive complexity 10 (its count
   of branches and loops, each weighted by how deeply it is nested), nesting depth 2, 3 parameters.
 - Early returns, not nested ifs. No pass-through functions that only call another.
 - Readability test: read the body skipping every call. If you must open a callee or work out an expression, name that
@@ -30,17 +30,17 @@ kind of thing it is (`isMarkedGapSlot`) and stays true for every value it can ho
 
 ## Comments
 
-- Every file starts with a comment saying what it is for. Exported functions get a JSDoc with `@param` and `@returns`
-  with their meaning. A private helper gets one only for an example, an edge case or the why; never one that restates
+- Every file starts with a comment saying what it is for. Exported functions get a JSDoc with `@param` per parameter and
+  `@returns`, with their meaning, never empty tags. A private helper gets one only for an example, an edge case or the why; never one that restates
   the name or adds an unclear phrase.
-- Comment every non-obvious step and decision, with the why, and behaviour that comes from outside the code (a browser
+- Comment every non-obvious step and decision, with the why (including why the alternative wasn't taken), and behaviour that comes from outside the code (a browser
   convention, a protocol rule). Gloss uncommon APIs in a few words, never common ones.
 - Never narrate syntax, never say what something is not called. A comment that disagrees with the code is a bug.
 
 ## Explicit, and duplication
 
-- Outside knowledge (a protocol value, a tuning choice, a business rule, an idiom) gets a named constant with a comment
-  saying where it comes from. A number plain from its line stays a number (`* 60` beside minutes, `404` in a response).
+- Outside knowledge (a protocol value, a tuning choice, a business rule, an idiom) gets a name and a source (a comment saying where
+  it comes from). A number plain from its line stays a number (`* 60` beside minutes, `404` in a response).
 - Spell out defaults and edge cases.
 - Leave look-alike code separate unless it is obviously one concept. No abstraction for hypothetical reuse.
 
@@ -56,7 +56,8 @@ Between your own typed functions, trust the types.
   Rare and harmless: no code. An impossible case gets the shortest form the type checker accepts (`!` or `?? x`), never a throw or a test.
 - Damaged or older saved data is contained: keep the original, set aside the smallest unreadable part, say so once,
   carry on.
-- Never swallow an error that happens: it is reported where it happens, with what to do. Anything that waits has a time
+- Never swallow an error that happens: no empty `catch`, none that only logs and carries on, and catch only what you can
+  handle. It is reported where it happens, with what to do. Anything that waits has a time
   limit, and reaching it is reported as a failure. A check that could not run says so. Test the failure paths that can happen.
 
 ## Modules
@@ -66,13 +67,13 @@ way and name it (Nuxt layouts, not a hand-made frame); build your own only when 
 
 ## TypeScript
 
-No `any` (use `unknown`, then narrow). No `enum`. Discriminated unions for several kinds of a thing. Exported functions
+No `any` (use `unknown`, then narrow). No `enum`. Discriminated unions for several kinds of a thing, not optional fields and flags. Exported functions
 declare return types. `import type` for types. `!` only where an invariant guarantees it, with a comment unless the
 reason is visible nearby. No top-level side effects.
 
 ## Tests
 
-Every public function has tests that read as specifications. Cover edge cases, and test a bound at the bound itself.
+Every public function has tests that read as specifications. Cover edge cases, and test a documented bound at the bound itself.
 Refactor only under a passing suite.
 
 Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working; the full suite
@@ -86,6 +87,7 @@ before merging to `main`. CI is at most a nightly backstop, never a per-push gat
 - No trailing ellipsis on buttons or menu items, even ones that open a dialog ("Deload", not "Deload..."). Drop one found
   on an existing button as a cleanup without asking.
 - Never write prose that speaks for Matt (blog posts, about page, service descriptions). Mark any draft as a placeholder.
+  Interface text (labels, hints, errors, empty states, how-a-tool-works explanations) is written directly.
   A document that visibly says Claude wrote it (the privacy policy) is edited directly, never wrapped as a placeholder;
   keep its "Last updated" date current. Never strip an existing `placeholderCopy()` wrapper (or equivalent marker)
   without asking. When unsure whether text counts as his own prose, ask.
@@ -99,7 +101,7 @@ before merging to `main`. CI is at most a nightly backstop, never a per-push gat
   glass, "Search" placeholder, no visible label, and an x on the right to clear it.
 - Nothing moves when a control appears or changes mode: reserve its space (`visibility: hidden`, not `display: none`)
   and measure positions in a test or screenshot, never eyeball them.
-- A destructive action wears the warning style and asks first; only the confirmation's button is the danger style. Removing
+- A destructive action wears the warning style and asks first; only the confirmation's button is the danger style (a confirmation of something harmless, such as send, copy or apply, uses the primary style). Removing
   something inside a form that is not saved yet is one click (Cancel would discard it anyway), and still wears the warning style.
 - Public pages (private tools are exempt): WCAG 2.2 AA, verified with axe; theme tokens only, never hard-coded colours; a
   contrast regression is a bug. Semantic HTML, labeled controls, fieldset and legend for groups, errors tied to fields and
