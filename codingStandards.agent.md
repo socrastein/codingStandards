@@ -46,6 +46,7 @@ kind of thing it is (`isMarkedGapSlot`) and stays true for every value it can ho
 
 ## Failing loudly
 
+A failure nobody sees is worse than a crash, and a guard against a failure that cannot happen is complexity for nothing.
 Failures come from a person's input, files and saved data, the network and other programs, configuration, and time.
 Between your own typed functions, trust the types.
 
@@ -73,7 +74,7 @@ reason is visible nearby. No top-level side effects.
 
 ## Tests
 
-Every public function has tests that read as specifications. Pin down the why and the edge cases, not only the happy path. Test a documented bound at the bound itself, constructing the input that reaches it.
+Every public function has tests that read as specifications. Pin down the why and the edge cases, not only the happy path. Test a documented bound at the bound itself, constructing the input that reaches it (random sampling does not test a bound).
 Refactor only under a passing suite.
 
 Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working; the full suite
@@ -119,7 +120,7 @@ before merging to `main`. CI is at most a nightly backstop, never a per-push gat
    Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
 3. Readability pass on each touched function. Refactor to these rules, then rerun the tests and remeasure. Never split
    code into something harder to read just to meet a limit.
-4. Report: the largest measurements, anything over a limit and why it stays, what you refactored, open judgment calls.
+4. Report: the largest measurements, anything over a limit (not automatically wrong, never silent) and why it stays, what you refactored, open judgment calls.
 
 ## Commits
 
