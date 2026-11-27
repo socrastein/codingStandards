@@ -113,6 +113,7 @@ Duplication is far cheaper than the wrong abstraction (Metz).
 - Extract only when it is obviously one concept, with one name that fits every caller, changing for the same reason. A helper
   that needs a parameter saying which caller it serves fails this.
 - No abstraction for hypothetical reuse: wait for the second real use.
+- Before writing a helper, search the repo for one that already does the job.
 
 ## Modules and types
 
@@ -137,6 +138,7 @@ Duplication is far cheaper than the wrong abstraction (Metz).
 
 - Every public function has tests; `describe`/`it` read as specifications.
 - Pin down the why and the edge cases, not only the happy path. Refactor only under a passing suite.
+- Never delete, skip or weaken a test to make it pass, and never special-case code for a test.
 - Test a documented bound at the bound itself, constructing the input that reaches it; random sampling does not test a bound.
 - Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working, the full suite
   before merging to `main`. CI is at most a nightly backstop, never a per-push gate. Commands are in the project's CLAUDE.md.
@@ -202,10 +204,9 @@ Private tools are exempt.
   navigation, conventions over novelty. Check with the trunk test. Suggest copy cuts; the words stay Matt's.
 - Accessibility or usability gaps in UI you touch are flagged, with fixes offered as cleanups.
 
-## Code you touch
+## Staying in scope
 
-Bring touched code up to these standards, whoever wrote it. Small nearby cleanups go in their own behavior-neutral commit;
-anything big, risky or needing a design decision is parked and raised.
+Change only what the task asks. A fix or cleanup the task does not need is raised in the report, not made.
 
 ## Review before presenting
 
