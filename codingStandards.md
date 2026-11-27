@@ -136,7 +136,7 @@ Duplication is far cheaper than the wrong abstraction (Metz).
 
 ## Tests
 
-- Every public function has tests; `describe`/`it` read as specifications.
+- Every public function you write or change has tests; `describe`/`it` read as specifications.
 - Pin down the why and the edge cases, not only the happy path. Refactor only under a passing suite.
 - Never delete, skip or weaken a test to make it pass, and never special-case code for a test.
 - Test a documented bound at the bound itself, constructing the input that reaches it; random sampling does not test a bound.
@@ -158,7 +158,8 @@ Code wraps at column 120, so wider lines break awkwardly. Other languages get a 
   descriptions, quotes) is never LLM text: drafts are marked placeholders (liftingApp: `placeholderCopy()`; elsewhere an
   equivalent marker), never unmarked until he rewrites them. Interface text (labels, hints, errors, empty states,
   how-a-tool-works explanations) is written directly. Small spelling and grammar corrections to his prose are fine
-  without asking; list each one in the report so he can confirm it. A document that visibly says Claude wrote it (the privacy
+  without asking in text the task already changes; list each one in the report so he can confirm it, and raise any others
+  there instead. A document that visibly says Claude wrote it (the privacy
   policy) is edited directly, never wrapped as a placeholder; keep its "Last updated" date current.
   Never strip an existing `placeholderCopy()` wrapper (or equivalent marker) without asking. When unsure whether text
   counts as his own prose, ask.
@@ -166,8 +167,8 @@ Code wraps at column 120, so wider lines break awkwardly. Other languages get a 
   "Sign In with Google"; short words like a, and, of, to, with stay lower case mid-label; a unit in brackets keeps its own
   case: "Work (sec)", "Weight (kg)"). Sentences stay sentence case: hints, errors, confirm questions, tooltips, status
   lines, and the choices inside a drop-down or radio group.
-- **No trailing ellipsis on buttons or menu items**, even ones that open a dialog: "Deload", not "Deload...". Drop one
-  found on an existing button as a cleanup without asking.
+- **No trailing ellipsis on buttons or menu items**, even ones that open a dialog: "Deload", not "Deload...". Raise one
+  found on an existing button in the report.
 
 ## Interface controls
 
@@ -211,7 +212,7 @@ Change only what the task asks. A fix or cleanup the task does not need is raise
 ## Review before presenting
 
 Code is not finished when the tests pass. Before presenting any change that touches code (a commit proposal, a handoff, a
-task's final report), in this order:
+task's final report), in this order. A touched function is one this task wrote or changed.
 
 1. Format, typecheck and tests pass.
 2. Measure every touched function with `node ~/repos/codingStandards/measure/measure.js` (see the repo's README.md);
