@@ -3,7 +3,7 @@
 <!-- Edited by hand from codingStandards.md as of commit b425ab6157c56f24d8dfd869c6ddc3d8faa9128d. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`, for a coding agent's system prompt: the rules without the
-reasoning. The full text is the source of truth; when a rule here is unclear, read it there (and `exemplars.md` beside it).
+reasoning. A project's CLAUDE.md adds only its specifics. The full text is the source of truth; when a rule here is unclear, read it there (and `exemplars.md` beside it).
 
 Goal: code Matt can read top to bottom in six months without opening anything else. Clear beats short.
 Priority when rules conflict: readable > explicit > small functions > DRY > performance (only where measured to matter).
@@ -20,7 +20,7 @@ decisions, business rules, outside knowledge and surprises; never the language, 
 - Readability test: read the body skipping every call. If you must open a callee or work out an expression, name that
   step. It catches: nested calls doing real work, a `case` doing more than one short thing (a value or one call),
   callbacks that mutate outside state, a condition whose meaning isn't plain (a short comment on the `if`, or a name when
-  used more than once), clever `reduce`/ternary/regex or a lookup object with `??` where a small `switch` reads plainer.
+  used more than once), clever `reduce`/ternary/regex or a lookup object with `??` where a small `switch` reads plainer. Short obvious call chains are fine.
 
 ## Names
 
@@ -41,7 +41,7 @@ kind of thing it is (`isMarkedGapSlot`) and stays true for every value it can ho
 
 - Outside knowledge (a protocol value, a tuning choice, a business rule, an idiom) gets a name and a source (a comment saying where
   it comes from). A number plain from its line stays a number (`* 60` beside minutes, `404` in a response).
-- Spell out defaults and edge cases.
+- Spell out defaults and edge cases. If the name and JSDoc don't tell what a function does, that is a design bug.
 - Leave look-alike code separate unless it is obviously one concept. No abstraction for hypothetical reuse.
 
 ## Failing loudly
@@ -73,7 +73,7 @@ reason is visible nearby. No top-level side effects.
 
 ## Tests
 
-Every public function has tests that read as specifications. Cover edge cases, and test a documented bound at the bound itself.
+Every public function has tests that read as specifications. Pin down the why and the edge cases, not only the happy path. Test a documented bound at the bound itself, constructing the input that reaches it.
 Refactor only under a passing suite.
 
 Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working; the full suite
@@ -82,8 +82,9 @@ before merging to `main`. CI is at most a nightly backstop, never a per-push gat
 ## Writing
 
 - Only the plain hyphen (-): never en or em dashes, in code, comments, docs or commits.
-- Labels in Title Case ("Add Client"), except a unit in brackets ("Work (sec)"); sentences (hints, errors, tooltips) in
-  sentence case.
+- Labels (buttons, menu items, switches, field labels, legends, headings) in Title Case ("Add Client"; a, and, of, to, with
+  stay lower case mid-label), except a unit in brackets ("Work (sec)"); sentence case for hints, errors, confirm questions,
+  tooltips, status lines and the choices inside a drop-down or radio group.
 - No trailing ellipsis on buttons or menu items, even ones that open a dialog ("Deload", not "Deload..."). Drop one found
   on an existing button as a cleanup without asking.
 - Never write prose that speaks for Matt (blog posts, about page, service descriptions). Mark any draft as a placeholder.
