@@ -179,6 +179,8 @@ Every project, private tools included.
   copy, apply) uses the primary style. One exception to asking: removing something inside a form that is not saved yet,
   which Cancel would discard anyway, is one click, and still wears the warning style. The label carries the meaning; colour
   is never the only cue.
+- **Nothing moves when a control appears or changes mode.** Reserve its space (`visibility: hidden`, not `display:
+none`) and measure positions in a test or screenshot, never eyeball them.
 
 ## Public-facing sites and apps
 
