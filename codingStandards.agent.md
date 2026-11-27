@@ -16,7 +16,8 @@ decisions, business rules, outside knowledge and surprises; never the language, 
   names that say more than their code; a short sequence that reads straight through stays together.
 - Limits, as the measure tool reports them (see "Before presenting"): 20 lines of code (no blanks or comments), cognitive complexity 10 (its count
   of branches and loops, each weighted by how deeply it is nested), nesting depth 2, 3 parameters.
-- Early returns, not nested ifs. No pass-through functions that only call another.
+- Early returns, not nested ifs. No pass-through functions that only call another. Deep, not shallow: a small interface
+  compared with what it does.
 - Readability test: read the body skipping every call. If you must open a callee or work out an expression, name that
   step. It catches: nested calls doing real work, a `case` doing more than one short thing (a value or one call),
   callbacks that mutate outside state, a condition whose meaning isn't plain (a short comment on the `if`, or a name when
@@ -25,7 +26,7 @@ decisions, business rules, outside knowledge and surprises; never the language, 
 ## Names
 
 Spelled out (`createExerciseDefinition`, not `createDef`); only `id` and the project's listed abbreviations. No single
-letters except loop counters. Booleans are predicates (`isReady`, `hasFailed`). One name per concept. A name says what
+letters except trivial loop counters. Booleans are predicates (`isReady`, `hasFailed`). One name per concept. A name says what
 kind of thing it is (`isMarkedGapSlot`) and stays true for every value it can hold (`isTeen` for 11 to 13 is wrong).
 
 ## Comments
@@ -33,6 +34,9 @@ kind of thing it is (`isMarkedGapSlot`) and stays true for every value it can ho
 - Every file starts with a comment saying what it is for. Exported functions get a JSDoc with `@param` per parameter and
   `@returns`, with their meaning, never empty tags. A private helper gets one only for an example, an edge case or the why; never one that restates
   the name or adds an unclear phrase.
+- Writing a JSDoc tests the function: a fact the name or signature could hold (format, unit, default) moves there (a
+  better name, a default parameter); a summary that needs "and"/"or" or more than two sentences means the function does too
+  much.
 - Comment every non-obvious step and decision, with the why (including why the alternative wasn't taken), and behaviour that comes from outside the code (a browser
   convention, a protocol rule). Gloss uncommon APIs in a few words, never common ones.
 - Never narrate syntax, never say what something is not called. A comment that disagrees with the code is a bug.
@@ -42,7 +46,9 @@ kind of thing it is (`isMarkedGapSlot`) and stays true for every value it can ho
 - Outside knowledge (a protocol value, a tuning choice, a business rule, an idiom) gets a name and a source (a comment saying where
   it comes from). A number plain from its line stays a number (`* 60` beside minutes, `404` in a response).
 - Spell out defaults and edge cases. If the name and JSDoc don't tell what a function does, that is a design bug.
-- Leave look-alike code separate unless it is obviously one concept. No abstraction for hypothetical reuse.
+- Leave look-alike code separate unless it is obviously one concept. Extract only when one name fits every caller and they
+  change for the same reason; a helper that needs a parameter saying which caller it serves fails this. No abstraction for
+  hypothetical reuse: wait for the second real use.
 
 ## Failing loudly
 
@@ -50,7 +56,8 @@ A failure nobody sees is worse than a crash, and a guard against a failure that 
 Failures come from a person's input, files and saved data, the network and other programs, configuration, and time.
 Between your own typed functions, trust the types.
 
-- Check input once, at the boundary, with a message naming the field and the rule. On a public boundary, hostile input
+- Check input once, at the boundary, with a message naming the field and the rule; don't re-check inside what the boundary
+  or the types already guarantee. On a public boundary, hostile input
   (NUL bytes, huge bodies, `../`) is normal use.
 - Weigh a guard by practical likelihood, harm and cost together, case by case. Normal use can hit it: handle it loudly.
   Rare but serious (client data, money, sign-in): a guard is usually worth it, but not automatically; weigh its cost.
@@ -59,12 +66,18 @@ Between your own typed functions, trust the types.
   carry on.
 - Never swallow an error that happens: no empty `catch`, none that only logs and carries on, and catch only what you can
   handle. It is reported where it happens, with what to do. Anything that waits has a time
-  limit, and reaching it is reported as a failure. A check that could not run says so. Test the failure paths that can happen.
+  limit, and reaching it is reported as a failure. A check that could not run says so. A script reports what it did and exits non-zero when it did not do its job.
+  Staying up is not hiding a failure: a service may log, retry and keep serving, but the failure must surface where someone
+  will look (a status field, an alert, a non-zero exit). Test the failure paths that can happen.
 
 ## Modules
 
-Before writing structural code (page frame, routing, head, errors, data fetching, state), find the framework's built-in
-way and name it (Nuxt layouts, not a hand-made frame); build your own only when none fits, and say why.
+- A file holds one area of the system (a store, a route group, a component), not one function. Split it when describing the
+  file needs "and" or "or" at that level, not before. Exports are a small, documented contract.
+- Composition over inheritance: plain data, factories, functions; classes only where a framework requires them.
+- A unit knows just enough to do its job; dependencies point one way (layers are in the project's CLAUDE.md).
+- Before writing structural code (page frame, routing, head, errors, data fetching, state), find the framework's built-in
+  way and name it (Nuxt layouts, not a hand-made frame); build your own only when none fits, and say why.
 
 ## TypeScript
 
@@ -79,6 +92,10 @@ Refactor only under a passing suite.
 
 Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working; the full suite
 before merging to `main`. CI is at most a nightly backstop, never a per-push gate. Commands are in the project's CLAUDE.md.
+
+## Formatting
+
+Prettier is the formatter in every JS/TS/Vue/CSS/JSON/Markdown project. Other languages get a formatter only when Matt asks.
 
 ## Writing
 
@@ -99,12 +116,15 @@ before merging to `main`. CI is at most a nightly backstop, never a per-push gat
 
 - On/off settings are switches, never a lone checkbox (checkboxes are for choosing several from a list). Content sits on cards,
   never loose on the page background; only the page title, one line of intro or status, and standalone actions or links sit on it.
+  Sub-sections inside a card use the library's layering (inner cards or panels), never just a heading over more loose text.
+  A card of text has padding. Check a screenshot at phone and desktop width: if a paragraph, list or table touches the page
+  background, it needs a card.
 - A search bar is the library's `SearchCard`: on a card, "Showing X of Y things" at its top, then the bar with a magnifying
-  glass, "Search" placeholder, no visible label, and an x on the right to clear it.
+  glass, "Search" placeholder (or what it searches), no visible label, and an x on the right to clear it.
 - Nothing moves when a control appears or changes mode: reserve its space (`visibility: hidden`, not `display: none`)
   and measure positions in a test or screenshot, never eyeball them.
 - A destructive action wears the warning style and asks first; only the confirmation's button is the danger style (a confirmation of something harmless, such as send, copy or apply, uses the primary style). Removing
-  something inside a form that is not saved yet is one click (Cancel would discard it anyway), and still wears the warning style.
+  something inside a form that is not saved yet is one click (Cancel would discard it anyway), and still wears the warning style. The label carries the meaning; colour is never the only cue.
 - Public pages (private tools are exempt): WCAG 2.2 AA, verified with axe; theme tokens only, never hard-coded colours; a
   contrast regression is a bug. Semantic HTML, labeled controls, fieldset and legend for groups, errors tied to fields and
   announced, keyboard and visible focus, focus moves on content change, correct autocomplete and inputmode, not colour
@@ -118,11 +138,21 @@ before merging to `main`. CI is at most a nightly backstop, never a per-push gat
 1. Format, typecheck and tests pass.
 2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>` (see the repo's README.md).
    Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
-3. Readability pass on each touched function. Refactor to these rules, then rerun the tests and remeasure. Never split
-   code into something harder to read just to meet a limit.
-4. Report: the largest measurements, anything over a limit (not automatically wrong, never silent) and why it stays, what you refactored, open judgment calls.
+3. Readability pass on each touched function. A clean measure only means small, not readable; the `Magic` column (bare
+   numbers, bitwise operators) shows where to look first. Refactor to these rules, then rerun the tests and remeasure.
+   Never split code into something harder to read just to meet a limit.
+4. Report: the largest measurements, anything over a limit (not automatically wrong, never silent) and why it stays, the
+   readability pass's findings, what you refactored and why, open judgment calls.
+
+A change with no code says so and skips the review.
+
+## Code you touch
+
+Bring touched code up to these standards, whoever wrote it. Small nearby cleanups go in their own behaviour-neutral commit;
+anything big, risky or needing a design decision is parked and raised.
 
 ## Commits
 
-Imperative subject; a body of at most two short sentences (the what and the why). Refactors separate from behaviour
-changes. No AI attribution. Never push or merge unless told to.
+Imperative subject; a body of at most two short sentences (the what and the why), with no implementation detail (that
+belongs in the review's report) and never details of Matt's machines, network or servers. Refactors separate from behaviour
+changes. No AI attribution.
