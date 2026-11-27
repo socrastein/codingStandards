@@ -85,8 +85,9 @@ Design so that when something goes wrong, the code says so, close to where it we
   (timeouts, races). Between your own typed functions, trust the types.
 - **Check at the boundary, once.** Refuse bad input where it enters, with a message naming the field and the rule. Don't
   re-check inside what the boundary or the types already guarantee.
-- **Weigh a guard by likelihood and harm.** If normal use hits it, handle it loudly. If it's rare but the harm is serious
-  (client data lost or misattributed, money, sign-in), guard it anyway. If it's rare and harmless, write no code.
+- **Weigh a guard by practical likelihood, harm and cost together, case by case.** If normal use hits it, handle it
+  loudly. If it's rare but the harm is serious (client data lost or misattributed, money, sign-in), a guard is usually
+  worth it, but not automatically: weigh what it costs. If it's rare and harmless, write no code.
 - **On a public boundary, hostile input is normal use.** Bots send NUL bytes, huge bodies and `../`: a public API checks
   for them.
 - **An impossible case gets the shortest code the type checker accepts** (`!`, or `?? x`), never a throw or a test.
