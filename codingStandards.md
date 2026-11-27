@@ -118,6 +118,8 @@ Duplication is far cheaper than the wrong abstraction (Metz).
 
 - One file, one concern (the same and/or and question tests). Exports are a small, documented contract.
 - Composition over inheritance: plain data, factories, functions; classes only where a framework requires them.
+- Before writing structural code (page frame, routing, head, errors, data fetching, state), find the framework's built-in
+  way and name it (Nuxt layouts, not a hand-made frame); build your own only when none fits, and say why.
 - A unit knows just enough to do its job; dependencies point one way (layers are in the project's CLAUDE.md).
 
 ## TypeScript
