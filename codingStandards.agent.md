@@ -2,8 +2,8 @@
 
 <!-- Edited by hand from codingStandards.md as of commit d018aca20e11c9b6c66b52adde80448919963387. Update checklist: README.md. -->
 
-The short form of `~/repos/codingStandards/codingStandards.md`, for a coding agent's system prompt: the rules without the
-reasoning. A project's CLAUDE.md adds only its specifics. The full text is the source of truth; when a rule here is unclear, read it there (and `exemplars.md` beside it).
+The short form of `~/repos/codingStandards/codingStandards.md`; the full file is the source of truth: when a rule here is
+unclear, read it there (and `exemplars.md` beside it). A project's CLAUDE.md adds only its specifics.
 
 Goal: code Matt can read top to bottom in six months without opening anything else. Clear beats short.
 Priority when rules conflict: readable > explicit > small functions > DRY > performance (only where measured to matter).
@@ -14,8 +14,8 @@ decisions, business rules, outside knowledge and surprises; never the language, 
 
 - One task at one level of abstraction. If describing it needs "and" or "or", split it. Split only when the pieces get
   names that say more than their code; a short sequence that reads straight through stays together.
-- Limits, as the measure tool reports them (see "Before presenting"): 20 lines of code (no blanks or comments), cognitive complexity 10 (its count
-  of branches and loops, each weighted by how deeply it is nested), nesting depth 2, 3 parameters.
+- Limits, as the measure tool reports them: 20 lines of code (no blanks or comments), cognitive complexity 10, nesting
+  depth 2, 3 parameters.
 - Early returns, not nested ifs. No pass-through functions that only call another. Deep, not shallow: a small interface
   compared with what it does.
 - Readability test: read the body skipping every call. If you must open a callee or work out an expression, name that
@@ -94,7 +94,7 @@ Refactor only under a passing suite.
 Never delete, skip or weaken a test to make it pass, and never special-case code for a test.
 
 Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working; the full suite
-before merging to `main`. CI is at most a nightly backstop, never a per-push gate. Commands are in the project's CLAUDE.md.
+before merging to `main`. CI is at most a nightly backstop, never a per-push gate.
 
 ## Formatting
 
@@ -135,15 +135,14 @@ width. Other languages get a formatter only when Matt asks.
   contrast regression is a bug. Semantic HTML, labeled controls, fieldset and legend for groups, errors tied to fields and
   announced, keyboard and visible focus, focus moves on content change, correct autocomplete and inputmode, not colour
   alone, reduced motion, real alt text.
-- Public pages follow Krug's "Don't Make Me Think": self-evident, scannable, obvious clicks, one main action per page,
-  visible navigation, conventions over novelty; check with the trunk test. Suggest copy cuts; the words stay Matt's.
+- Public pages follow Krug's "Don't Make Me Think", one main action per page; check with the trunk test. Suggest copy
+  cuts; the words stay Matt's.
 - Flag accessibility or usability gaps in public-page UI you touch, and offer the fixes as cleanups.
 
 ## Before presenting any code change, in this order
 
 1. Format, typecheck and tests pass.
-2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>` (see the repo's README.md).
-   Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
+2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>`. Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
 3. Readability pass on each touched function, checking Explicit over implicit and Duplication. A clean measure only means small, not
    readable; the `Magic` column (bare numbers, bitwise operators) shows where to look first. Refactor to these rules, then
    rerun the tests and remeasure. Never split code into something harder to read just to meet a limit.
