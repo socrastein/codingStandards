@@ -207,7 +207,8 @@ Code is not finished when the tests pass. Before presenting any change that touc
 task's final report), in this order:
 
 1. Format, typecheck and tests pass.
-2. Measure every touched function with `node ~/repos/codingStandards/measure/measure.js` (see its README); never estimate.
+2. Measure every touched function with `node ~/repos/codingStandards/measure/measure.js` (see the repo's README.md);
+   never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, at the same thresholds.
    Thresholds: 20 lines of code (no blanks or comments), cognitive complexity 10, nesting depth 2, 3 parameters. Over a
    threshold is not automatically wrong, but never silent: refactor it or justify it in the report. A split that makes the
    code harder to read is not the fix for a threshold.
