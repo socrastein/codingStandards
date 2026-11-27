@@ -157,6 +157,8 @@ Other languages get a formatter only when Matt asks.
   "Sign In with Google"; short words like a, and, of, to, with stay lower case mid-label; a unit in brackets keeps its own
   case: "Work (sec)", "Weight (kg)"). Sentences stay sentence case: hints, errors, confirm questions, tooltips, status
   lines, and the choices inside a drop-down or radio group.
+- **No trailing ellipsis on buttons or menu items**, even ones that open a dialog: "Deload", not "Deload...". Drop one
+  found on an existing button as a cleanup without asking.
 
 ## Interface controls
 
