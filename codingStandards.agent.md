@@ -1,5 +1,7 @@
 # Coding standards (agent edition)
 
+<!-- Edited by hand from codingStandards.md as of commit b425ab6157c56f24d8dfd869c6ddc3d8faa9128d. Update checklist: README.md. -->
+
 The short form of `~/repos/codingStandards/codingStandards.md`, for a coding agent's system prompt: the rules without the
 reasoning. The full text is the source of truth; when a rule here is unclear, read it there (and `exemplars.md` beside it).
 
@@ -49,12 +51,18 @@ Between your own typed functions, trust the types.
 
 - Check input once, at the boundary, with a message naming the field and the rule. On a public boundary, hostile input
   (NUL bytes, huge bodies, `../`) is normal use.
-- Guard only what normal use can hit, or what is rare but serious (client data, money, sign-in). Rare and harmless: no
-  code. An impossible case gets the shortest form the type checker accepts (`!` or `?? x`), never a throw or a test.
+- Weigh a guard by practical likelihood, harm and cost together, case by case. Normal use can hit it: handle it loudly.
+  Rare but serious (client data, money, sign-in): a guard is usually worth it, but not automatically; weigh its cost.
+  Rare and harmless: no code. An impossible case gets the shortest form the type checker accepts (`!` or `?? x`), never a throw or a test.
 - Damaged or older saved data is contained: keep the original, set aside the smallest unreadable part, say so once,
   carry on.
 - Never swallow an error that happens: it is reported where it happens, with what to do. Anything that waits has a time
   limit. A check that could not run says so. Test the failure paths that can happen.
+
+## Modules
+
+Before writing structural code (page frame, routing, head, errors, data fetching, state), find the framework's built-in
+way and name it (Nuxt layouts, not a hand-made frame); build your own only when none fits, and say why.
 
 ## TypeScript
 
@@ -72,20 +80,29 @@ Refactor only under a passing suite.
 - Only the plain hyphen (-): never en or em dashes, in code, comments, docs or commits.
 - Labels in Title Case ("Add Client"), except a unit in brackets ("Work (sec)"); sentences (hints, errors, tooltips) in
   sentence case.
+- No trailing ellipsis on buttons or menu items, even ones that open a dialog ("Deload", not "Deload..."). Drop one found
+  on an existing button as a cleanup without asking.
 - Never write prose that speaks for Matt (blog posts, about page, service descriptions). Mark any draft as a placeholder.
+  A document that visibly says Claude wrote it (the privacy policy) is edited directly, never wrapped as a placeholder;
+  keep its "Last updated" date current. Never strip an existing `placeholderCopy()` wrapper (or equivalent marker)
+  without asking. When unsure whether text counts as his own prose, ask.
+  Small spelling and grammar corrections to his prose are fine without asking; list each one in the report.
 
 ## Interface
 
 - On/off settings are switches. Content sits on cards, never loose on the page background.
 - A search bar is the library's `SearchCard`: on a card, "Showing X of Y things" at its top, then the bar with a magnifying
   glass, "Search" placeholder, no visible label, and an x on the right to clear it.
+- Nothing moves when a control appears or changes mode: reserve its space (`visibility: hidden`, not `display: none`)
+  and measure positions in a test or screenshot, never eyeball them.
 - A destructive action wears the warning style and asks first; only the confirmation's button is the danger style.
 - Public pages: WCAG 2.2 AA, theme tokens only, never hard-coded colours.
 
 ## Before presenting any code change, in this order
 
 1. Format, typecheck and tests pass.
-2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>`. Never estimate.
+2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>` (see the repo's README.md).
+   Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
 3. Readability pass on each touched function. Refactor to these rules, then rerun the tests and remeasure. Never split
    code into something harder to read just to meet a limit.
 4. Report: the largest measurements, anything over a limit and why it stays, what you refactored, open judgment calls.

@@ -42,6 +42,22 @@ The measures come from ESLint's own rules and `eslint-plugin-sonarjs`, each set 
 every function, which `measure/` matches to the function it is about. The project's own ESLint config, if it has one, is not
 used. First use on a machine: `npm install` in this repo.
 
+## The agent edition
+
+`codingStandards.agent.md` is the short form of `codingStandards.md` (the rules without the reasoning), for a coding
+subagent's system prompt. It is edited by hand, never generated. Its first comment records the commit of
+`codingStandards.md` it was edited from, and `tests/agentEdition.test.js` fails when the full text has changed since.
+
+When you change `codingStandards.md`, or the test fails:
+
+1. Read what changed: `git diff <recorded commit> -- codingStandards.md`.
+2. Carry each change into the agent edition in its short form, with the same meaning. A rule that was left out on purpose
+   stays out; add a rule that is new.
+3. Replace the commit in the comment with the commit that holds the full-text change. That commit has to exist first, so
+   the full-text commit comes first and fails this test until the next commit (the edition's) records its hash; only the
+   second commit is green.
+4. Run `npm test`, `npm run typecheck` and `npm run format:check`; show Matt the diff of the edition to approve.
+
 ## Planned
 
 Standards that a tool could check, so the prose can drop them (roughly in order of value):
