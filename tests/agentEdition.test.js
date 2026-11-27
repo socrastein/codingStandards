@@ -18,14 +18,16 @@ afterEach(() => {
 });
 
 /**
- * A temp git repo with a committed full text, and an agent edition recording that commit (or the given marker text).
+ * A temp git repo with a committed full text, and an agent edition whose text the given function makes.
  * @param {(commit: string) => string} markerFor the agent edition's text, given the full text's commit
  * @returns {string} the repo folder
  */
 function makeRepo(markerFor) {
   const folder = mkdtempSync(path.join(tmpdir(), "agent-edition-"));
   tempFolders.push(folder);
-  const git = (/** @type {string[]} */ ...args) => execFileSync("git", args, { cwd: folder, encoding: "utf8" }).trim();
+  // An exported GIT_DIR would send these commands into another repo, so it is removed.
+  const { GIT_DIR, GIT_INDEX_FILE, GIT_WORK_TREE, ...env } = process.env;
+  const git = (/** @type {string[]} */ ...args) => execFileSync("git", args, { cwd: folder, encoding: "utf8", env }).trim();
   git("init", "-q");
   writeFileSync(path.join(folder, "codingStandards.md"), "Full text.\n");
   git("add", "codingStandards.md");
@@ -63,6 +65,26 @@ describe("agentEditionProblem", () => {
     const problem = agentEditionProblem(makeRepo(() => recordsCommit("0".repeat(40))));
     expect(problem).toContain("not in this repo's history");
     expect(problem).not.toContain("stale");
+  });
+});
+
+describe("agentEditionProblem when the check cannot run", () => {
+  it("throws, rather than calling the edition stale, when the folder is not in a git repo", () => {
+    const folder = mkdtempSync(path.join(tmpdir(), "agent-edition-nogit-"));
+    tempFolders.push(folder);
+    writeFileSync(path.join(folder, "codingStandards.agent.md"), recordsCommit("1".repeat(40)));
+    expect(() => agentEditionProblem(folder)).toThrow("cannot run");
+  });
+
+  it("throws when git cannot be started", () => {
+    const folder = makeRepo(recordsCommit);
+    const savedPath = process.env.PATH;
+    process.env.PATH = "";
+    try {
+      expect(() => agentEditionProblem(folder)).toThrow("could not run");
+    } finally {
+      process.env.PATH = savedPath;
+    }
   });
 });
 

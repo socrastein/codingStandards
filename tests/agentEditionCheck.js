@@ -11,7 +11,9 @@ const sourceCommitPattern = /as of commit ([0-9a-f]{40})\b/;
  * @throws {Error} when git cannot start or times out (the check could not run)
  */
 function gitExitCode(/** @type {string} */ folder, /** @type {string[]} */ args) {
-  const result = spawnSync("git", args, { cwd: folder, encoding: "utf8", timeout: 20_000 });
+  // An exported GIT_DIR (some hooks set it) would send git to another repo, so these three are removed.
+  const { GIT_DIR, GIT_INDEX_FILE, GIT_WORK_TREE, ...env } = process.env;
+  const result = spawnSync("git", args, { cwd: folder, encoding: "utf8", timeout: 20_000, env });
   if (result.status === null)
     throw new Error(`git ${args.join(" ")} could not run: ${result.error?.message ?? "no exit status"}`);
   return result.status;
@@ -29,6 +31,8 @@ export function agentEditionProblem(folder) {
   if (recorded === undefined) {
     return "codingStandards.agent.md has no source marker. Expected a comment: <!-- Edited by hand from codingStandards.md as of commit <40-character hash>. -->";
   }
+  if (gitExitCode(folder, ["rev-parse", "--git-dir"]) !== 0)
+    throw new Error(`${folder} is not inside a git repo, so the check cannot run`);
   // Any nonzero exit (128 for an unknown hash) means the commit is not there.
   if (gitExitCode(folder, ["cat-file", "-e", `${recorded}^{commit}`]) !== 0) {
     return `The commit ${recorded} named in codingStandards.agent.md is not in this repo's history. Record a commit that is.`;

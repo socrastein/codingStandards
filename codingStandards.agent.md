@@ -100,7 +100,7 @@ before merging to `main`. CI is at most a nightly backstop, never a per-push gat
 - Nothing moves when a control appears or changes mode: reserve its space (`visibility: hidden`, not `display: none`)
   and measure positions in a test or screenshot, never eyeball them.
 - A destructive action wears the warning style and asks first; only the confirmation's button is the danger style. Removing
-  something inside a form that is not saved yet is one click, and still wears the warning style.
+  something inside a form that is not saved yet is one click (Cancel would discard it anyway), and still wears the warning style.
 - Public pages (private tools are exempt): WCAG 2.2 AA, verified with axe; theme tokens only, never hard-coded colours; a
   contrast regression is a bug. Semantic HTML, labeled controls, fieldset and legend for groups, errors tied to fields and
   announced, keyboard and visible focus, focus moves on content change, correct autocomplete and inputmode, not colour
