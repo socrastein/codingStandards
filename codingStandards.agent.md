@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit b425ab6157c56f24d8dfd869c6ddc3d8faa9128d. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit 561be68d4794883932ed3a7318b12c6a770c4fc2. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`, for a coding agent's system prompt: the rules without the
 reasoning. A project's CLAUDE.md adds only its specifics. The full text is the source of truth; when a rule here is unclear, read it there (and `exemplars.md` beside it).
@@ -45,7 +45,8 @@ kind of thing it is (`isMarkedGapSlot`) and stays true for every value it can ho
 
 - Outside knowledge (a protocol value, a tuning choice, a business rule, an idiom) gets a name and a source (a comment saying where
   it comes from). A number plain from its line stays a number (`* 60` beside minutes, `404` in a response).
-- Spell out defaults and edge cases. If the name and JSDoc don't tell what a function does, that is a design bug.
+- Prefer the spelled-out form whenever the short one requires the reader to know something they don't, beyond names.
+  Spell out defaults and edge cases. If the name and JSDoc don't tell what a function does, that is a design bug.
 - Leave look-alike code separate unless it is obviously one concept. Extract only when one name fits every caller and they
   change for the same reason; a helper that needs a parameter saying which caller it serves fails this. No abstraction for
   hypothetical reuse: wait for the second real use.
@@ -95,7 +96,10 @@ before merging to `main`. CI is at most a nightly backstop, never a per-push gat
 
 ## Formatting
 
-Prettier is the formatter in every JS/TS/Vue/CSS/JSON/Markdown project. Other languages get a formatter only when Matt asks.
+Prettier in every JS/TS/Vue/CSS/JSON/Markdown project. Where it is missing, set it up: `printWidth` 120,
+`proseWrap: "preserve"`, `format` and `format:check` scripts, and the check in the pre-push hook (localCI), never a
+GitHub Actions workflow; the one-time reformat is its own commit. Comments and Markdown are hand-wrapped at the same 120
+width. Other languages get a formatter only when Matt asks.
 
 ## Writing
 
@@ -138,9 +142,9 @@ Prettier is the formatter in every JS/TS/Vue/CSS/JSON/Markdown project. Other la
 1. Format, typecheck and tests pass.
 2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>` (see the repo's README.md).
    Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
-3. Readability pass on each touched function. A clean measure only means small, not readable; the `Magic` column (bare
-   numbers, bitwise operators) shows where to look first. Refactor to these rules, then rerun the tests and remeasure.
-   Never split code into something harder to read just to meet a limit.
+3. Readability pass on each touched function, checking Explicit and Duplication. A clean measure only means small, not
+   readable; the `Magic` column (bare numbers, bitwise operators) shows where to look first. Refactor to these rules, then
+   rerun the tests and remeasure. Never split code into something harder to read just to meet a limit.
 4. Report: the largest measurements, anything over a limit (not automatically wrong, never silent) and why it stays, the
    readability pass's findings, what you refactored and why, open judgment calls.
 
