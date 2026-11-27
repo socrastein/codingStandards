@@ -75,6 +75,9 @@ reason is visible nearby. No top-level side effects.
 Every public function has tests that read as specifications. Cover edge cases, and test a bound at the bound itself.
 Refactor only under a passing suite.
 
+Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working; the full suite
+before merging to `main`. CI is at most a nightly backstop, never a per-push gate. Commands are in the project's CLAUDE.md.
+
 ## Writing
 
 - Only the plain hyphen (-): never en or em dashes, in code, comments, docs or commits.
@@ -96,7 +99,13 @@ Refactor only under a passing suite.
 - Nothing moves when a control appears or changes mode: reserve its space (`visibility: hidden`, not `display: none`)
   and measure positions in a test or screenshot, never eyeball them.
 - A destructive action wears the warning style and asks first; only the confirmation's button is the danger style.
-- Public pages: WCAG 2.2 AA, theme tokens only, never hard-coded colours.
+- Public pages (private tools are exempt): WCAG 2.2 AA, verified with axe; theme tokens only, never hard-coded colours; a
+  contrast regression is a bug. Semantic HTML, labeled controls, fieldset and legend for groups, errors tied to fields and
+  announced, keyboard and visible focus, focus moves on content change, correct autocomplete and inputmode, not colour
+  alone, reduced motion, real alt text.
+- Public pages follow Krug's "Don't Make Me Think": self-evident, scannable, obvious clicks, one main action per page,
+  visible navigation, conventions over novelty; check with the trunk test. Suggest copy cuts; the words stay Matt's.
+- Flag accessibility or usability gaps in UI you touch, and offer the fixes as cleanups.
 
 ## Before presenting any code change, in this order
 
