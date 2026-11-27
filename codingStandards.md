@@ -143,9 +143,10 @@ Duplication is far cheaper than the wrong abstraction (Metz).
 
 ## Formatting
 
-Prettier, in every JS/TS/Vue/CSS/JSON/Markdown project. Where it is missing, set it up: `printWidth` matched to the existing
-code, `proseWrap: "preserve"`, `format` and `format:check` scripts, a CI check; the one-time reformat is its own commit.
-Other languages get a formatter only when Matt asks.
+Prettier, in every JS/TS/Vue/CSS/JSON/Markdown project. Where it is missing, set it up: `printWidth` 120, `proseWrap: "preserve"`,
+`format` and `format:check` scripts, and the check in the pre-push hook (localCI), never a GitHub Actions workflow; the
+one-time reformat is its own commit. Comments and Markdown are hand-wrapped at the same 120 width. The reason: Matt's VS
+Code wraps at column 120, so wider lines break awkwardly. Other languages get a formatter only when Matt asks.
 
 ## Writing
 
