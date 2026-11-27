@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit d018aca20e11c9b6c66b52adde80448919963387. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit 0fb0839128c744e9461d6070b96445492a8a4ce1. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`; the full file is the source of truth: when a rule here is
 unclear, read it there (and `exemplars.md` beside it). A project's CLAUDE.md adds only its specifics.
@@ -89,7 +89,7 @@ reason is visible nearby. No top-level side effects.
 
 ## Tests
 
-Every public function has tests that read as specifications. Pin down the why and the edge cases, not only the happy path. Test a documented bound at the bound itself, constructing the input that reaches it (random sampling does not test a bound).
+Every public function you write or change has tests that read as specifications. Pin down the why and the edge cases, not only the happy path. Test a documented bound at the bound itself, constructing the input that reaches it (random sampling does not test a bound).
 Refactor only under a passing suite.
 Never delete, skip or weaken a test to make it pass, and never special-case code for a test.
 
@@ -109,14 +109,15 @@ width. Other languages get a formatter only when Matt asks.
 - Labels (buttons, menu items, switches, field labels, legends, headings) in Title Case ("Add Client"; a, and, of, to, with
   stay lower case mid-label), except a unit in brackets ("Work (sec)"); sentence case for hints, errors, confirm questions,
   tooltips, status lines and the choices inside a drop-down or radio group.
-- No trailing ellipsis on buttons or menu items, even ones that open a dialog ("Deload", not "Deload..."). Drop one found
-  on an existing button as a cleanup without asking.
+- No trailing ellipsis on buttons or menu items, even ones that open a dialog ("Deload", not "Deload..."). Raise one found
+  on an existing button in the report.
 - Never write prose that speaks for Matt (blog posts, about page, service descriptions). Mark any draft as a placeholder.
   Interface text (labels, hints, errors, empty states, how-a-tool-works explanations) is written directly.
   A document that visibly says Claude wrote it (the privacy policy) is edited directly, never wrapped as a placeholder;
   keep its "Last updated" date current. Never strip an existing `placeholderCopy()` wrapper (or equivalent marker)
   without asking. When unsure whether text counts as his own prose, ask.
-  Small spelling and grammar corrections to his prose are fine without asking; list each one in the report.
+  Small spelling and grammar corrections to his prose are fine without asking in text the task already changes; list
+  each one in the report, and raise any others there instead.
 
 ## Interface
 
@@ -140,6 +141,8 @@ width. Other languages get a formatter only when Matt asks.
 - Flag accessibility or usability gaps in public-page UI you touch, and offer the fixes as cleanups.
 
 ## Before presenting any code change, in this order
+
+A touched function is one this task wrote or changed.
 
 1. Format, typecheck and tests pass.
 2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>`. Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
