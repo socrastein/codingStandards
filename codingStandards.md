@@ -157,6 +157,7 @@ Other languages get a formatter only when Matt asks.
   how-a-tool-works explanations) is written directly. Small spelling and grammar corrections to his prose are fine
   without asking; list each one in the report so he can confirm it. A document that visibly says Claude wrote it (the privacy
   policy) is edited directly, never wrapped as a placeholder; keep its "Last updated" date current.
+  Never strip an existing `placeholderCopy()` wrapper (or equivalent marker) without asking.
 - **Labels in Title Case**: buttons, menu items, switches, field labels, legends and headings ("Add Client", "Delete Set",
   "Sign In with Google"; short words like a, and, of, to, with stay lower case mid-label; a unit in brackets keeps its own
   case: "Work (sec)", "Weight (kg)"). Sentences stay sentence case: hints, errors, confirm questions, tooltips, status
