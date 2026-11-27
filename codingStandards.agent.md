@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit 561be68d4794883932ed3a7318b12c6a770c4fc2. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit d018aca20e11c9b6c66b52adde80448919963387. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`, for a coding agent's system prompt: the rules without the
 reasoning. A project's CLAUDE.md adds only its specifics. The full text is the source of truth; when a rule here is unclear, read it there (and `exemplars.md` beside it).
@@ -50,6 +50,7 @@ kind of thing it is (`isMarkedGapSlot`) and stays true for every value it can ho
 - Leave look-alike code separate unless it is obviously one concept. Extract only when one name fits every caller and they
   change for the same reason; a helper that needs a parameter saying which caller it serves fails this. No abstraction for
   hypothetical reuse: wait for the second real use.
+- Before writing a helper, search the repo for one that already does the job.
 
 ## Failing loudly
 
@@ -90,6 +91,7 @@ reason is visible nearby. No top-level side effects.
 
 Every public function has tests that read as specifications. Pin down the why and the edge cases, not only the happy path. Test a documented bound at the bound itself, constructing the input that reaches it (random sampling does not test a bound).
 Refactor only under a passing suite.
+Never delete, skip or weaken a test to make it pass, and never special-case code for a test.
 
 Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working; the full suite
 before merging to `main`. CI is at most a nightly backstop, never a per-push gate. Commands are in the project's CLAUDE.md.
@@ -150,10 +152,9 @@ width. Other languages get a formatter only when Matt asks.
 
 A change with no code says so and skips the review.
 
-## Code you touch
+## Staying in scope
 
-Bring touched code up to these standards, whoever wrote it. Small nearby cleanups go in their own behaviour-neutral commit;
-anything big, risky or needing a design decision is parked and raised.
+Change only what the task asks. A fix or cleanup the task does not need is raised in the report, not made.
 
 ## Commits
 
