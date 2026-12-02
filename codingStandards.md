@@ -148,8 +148,8 @@ Duplication is far cheaper than the wrong abstraction (Metz).
   Matt's PC and the CI container.
 - Test a documented bound at the bound itself, constructing the input that reaches it; random sampling does not test a bound.
 - Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working, the full suite
-  before merging to `main`. Full CI runs on the home server after every push to `main` and on request; it never blocks a
-  push. Commands are in the project's CLAUDE.md.
+  before merging to `main`. Full CI runs on the home server with `ci-run`: on request, or from a project's pre-push hook
+  where it starts one; it never blocks a push. Commands are in the project's CLAUDE.md.
 
 ## Formatting
 
