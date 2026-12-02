@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit df3c29594cc4c91ab93d880fe151c695e527f37d. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit 8e88d51c0bf9b57dc4df26e7f315438d2e7bd724. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`; the full file is the source of truth: when a rule here is
 unclear, read it there (and `exemplars.md` beside it). A project's CLAUDE.md adds only its specifics.
@@ -96,7 +96,7 @@ Never delete, skip or weaken a test to make it pass, and never special-case code
 Fake what is dangerous or slow (secrets, root, live firewalls, Docker, the network, destructive commands), with fakes of the real shape. Call the code under test through the entry point its real caller uses, never a shortcut into its inside. A safety test is shown failing on the code without the fix before it counts. A repository's tests also pass in its real CI environment (`ci-run`).
 
 Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working; the full suite
-before merging to `main`. Full CI runs on the home server after every push to `main` and on request; it never blocks a push.
+before merging to `main`. Full CI runs on the home server with `ci-run`: on request, or from a project's pre-push hook where it starts one; it never blocks a push.
 
 ## Formatting
 
