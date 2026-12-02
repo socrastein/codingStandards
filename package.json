@@ -5,6 +5,8 @@
   "description": "Matt's coding standards for every project: the standards document, the exemplars, and the tools that check them.",
   "type": "module",
   "scripts": {
+    "ci:fast": "npm run format:check && npm run typecheck && npm test",
+    "ci:full": "npm run ci:fast",
     "measure": "node measure/measure.js",
     "test": "vitest run",
     "test:watch": "vitest",
