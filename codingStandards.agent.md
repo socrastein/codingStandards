@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit 3a312ae959f5bccf50cf26e5635c5378ada07b6e. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit df3c29594cc4c91ab93d880fe151c695e527f37d. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`; the full file is the source of truth: when a rule here is
 unclear, read it there (and `exemplars.md` beside it). A project's CLAUDE.md adds only its specifics.
@@ -93,10 +93,10 @@ Every public function you write or change has tests that read as specifications.
 Refactor only under a passing suite.
 Never delete, skip or weaken a test to make it pass, and never special-case code for a test.
 
-Fake only what is dangerous or slow (secrets, root, live firewalls, Docker, the network, destructive commands), with fakes of the real shape. Call the code under test through the entry point its real caller uses, never a shortcut into its inside. A safety test is shown failing on the code without the fix before it counts. A repository's tests also pass in its real CI environment (`ci-run`).
+Fake what is dangerous or slow (secrets, root, live firewalls, Docker, the network, destructive commands), with fakes of the real shape. Call the code under test through the entry point its real caller uses, never a shortcut into its inside. A safety test is shown failing on the code without the fix before it counts. A repository's tests also pass in its real CI environment (`ci-run`).
 
 Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working; the full suite
-before merging to `main`. CI is at most a nightly backstop, never a per-push gate.
+before merging to `main`. Full CI runs on the home server after every push to `main` and on request; it never blocks a push.
 
 ## Formatting
 
