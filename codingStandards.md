@@ -139,8 +139,8 @@ Duplication is far cheaper than the wrong abstraction (Metz).
 - Every public function you write or change has tests; `describe`/`it` read as specifications.
 - Pin down the why and the edge cases, not only the happy path. Refactor only under a passing suite.
 - Never delete, skip or weaken a test to make it pass, and never special-case code for a test.
-- Fake only what is dangerous or slow (secrets, root, live firewalls, Docker, the network, destructive commands), and
-  make each fake of the real shape. Call the code under test through the entry point its real caller uses (for example
+- Fake what is dangerous or slow (secrets, root, live firewalls, Docker, the network, destructive commands), and make
+  each fake of the real shape. Call the code under test through the entry point its real caller uses (for example
   inside the same `if ... | tee` a shell caller wraps it in), never a shortcut into its inside.
 - A safety test (one that guards against harm: refusals, guards, permission checks) is shown failing on the code without
   the fix before it counts.
@@ -148,7 +148,8 @@ Duplication is far cheaper than the wrong abstraction (Metz).
   Matt's PC and the CI container.
 - Test a documented bound at the bound itself, constructing the input that reaches it; random sampling does not test a bound.
 - Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working, the full suite
-  before merging to `main`. CI is at most a nightly backstop, never a per-push gate. Commands are in the project's CLAUDE.md.
+  before merging to `main`. Full CI runs on the home server after every push to `main` and on request; it never blocks a
+  push. Commands are in the project's CLAUDE.md.
 
 ## Formatting
 
