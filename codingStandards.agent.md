@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit 8e88d51c0bf9b57dc4df26e7f315438d2e7bd724. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit e18299328f534674de416d826e7b52f14dc15fe1. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`; the full file is the source of truth: when a rule here is
 unclear, read it there (and `exemplars.md` beside it). A project's CLAUDE.md adds only its specifics.
@@ -108,6 +108,9 @@ width. Other languages get a formatter only when Matt asks.
 ## Writing
 
 - Only the plain hyphen (-): never en or em dashes, in code, comments, docs or commits.
+- Code files are ASCII only: comments, identifiers, config and commit messages. Use `-`, `->`, `...` in place of
+  box-drawing lines, arrows and ellipsis characters. Non-ASCII belongs only in text a user sees, where the content needs
+  it, and in test data that tests it.
 - Labels (buttons, menu items, switches, field labels, legends, headings) in Title Case ("Add Client"; a, and, of, to, with
   stay lower case mid-label), except a unit in brackets ("Work (sec)"); sentence case for hints, errors, confirm questions,
   tooltips, status lines and the choices inside a drop-down or radio group.
