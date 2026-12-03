@@ -162,6 +162,9 @@ Code wraps at column 120, so wider lines break awkwardly. Other languages get a 
 
 - **Only the plain hyphen (-)**, in code, comments, docs and commits: no en or em dashes. Use a colon, comma, parentheses or a
   new sentence.
+- **Code files are ASCII only**: comments, identifiers, config and commit messages. Use `-`, `->`, `...` in place of
+  box-drawing lines, arrows and ellipsis characters. Non-ASCII belongs only in text a user sees, where the content needs
+  it, and in test data that tests it.
 - **Matt's writing is his.** Prose people would expect him to have written personally (blog posts, about page, service
   descriptions, quotes) is never LLM text: drafts are marked placeholders (liftingApp: `placeholderCopy()`; elsewhere an
   equivalent marker), never unmarked until he rewrites them. Interface text (labels, hints, errors, empty states,
