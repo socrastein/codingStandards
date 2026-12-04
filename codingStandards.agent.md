@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit 9cfe155ae55041242ef30efeaf1ed7d73d455bcf. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit 587f62c48ae29e78b05416445eccb6e62b196eeb. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`; the full file is the source of truth: when a rule here is
 unclear, read it there (and `exemplars.md` beside it). A project's CLAUDE.md adds only its specifics.
@@ -96,10 +96,10 @@ Never delete, skip or weaken a test to make it pass, and never special-case code
 Fake what is dangerous or slow (secrets, root, live firewalls, Docker, the network, destructive commands), with fakes of the real shape. Call the code under test through the entry point its real caller uses, never a shortcut into its inside. A safety test is shown failing on the code without the fix before it counts. A repository's tests also pass in its real CI environment (`ci-run`).
 
 Run in tiers: format, typecheck and the tests the change can affect on every commit; the area's browser specs while
-working; the full suite once per branch, on the head whose code is final (the review's fixes included), before merging to `main`; a code change after a pass means one more run on the new final head, never one per round or fix.
+working; the full suite only in the night run or when Matt asks, never one per round or fix; `main` does not move by day, and the night run merges the branches Matt marked done once the full suite passes on the combined candidate.
 A later commit that changes only comments or documentation gets format and typecheck only; the report then names the head the
 full suite ran on and the final head, with the diff showing every changed line a comment line (or only documentation files no code reads). A
-code token, test title or a string a test or the app matches on is not comment-only. Full CI runs on the home server with `ci-run`: on request, or from a project's pre-push hook where it starts one; it never blocks a push.
+code token, test title or a string a test or the app matches on is not comment-only. Full CI runs on the home server with `ci-run`: in the night run, or when Matt asks; it never blocks a push.
 
 ## Formatting
 
@@ -152,7 +152,7 @@ width. Other languages get a formatter only when Matt asks.
 
 A touched function is one this task wrote or changed.
 
-1. Format, typecheck and the tests the change can affect pass (the full suite runs once per branch, as the testing tiers say).
+1. Format, typecheck and the tests the change can affect pass (the full suite runs in the night run or when Matt asks, as the testing tiers say).
 2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>`. Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
 3. Readability pass on each touched function, checking Explicit over implicit and Duplication. A clean measure only means small, not
    readable; the `Magic` column (bare numbers, bitwise operators) shows where to look first. Refactor to these rules, then
