@@ -58,7 +58,7 @@ When you change `codingStandards.md`, or the test fails:
 3. Replace the commit in the comment with the commit that holds the full-text change. That commit has to exist first, so
    the full-text commit comes first and fails this test until the next commit (the edition's) records its hash; only the
    second commit is green.
-4. Run `npm test`, `npm run typecheck` and `npm run format:check`; show Matt the diff of the edition to approve.
+4. Run `npx vitest run tests/agentEdition.test.js`, `npm run typecheck` and `npm run format:check`; show Matt the diff of the edition to approve.
 
 ## Planned
 

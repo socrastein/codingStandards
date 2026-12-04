@@ -96,9 +96,9 @@ Never delete, skip or weaken a test to make it pass, and never special-case code
 Fake what is dangerous or slow (secrets, root, live firewalls, Docker, the network, destructive commands), with fakes of the real shape. Call the code under test through the entry point its real caller uses, never a shortcut into its inside. A safety test is shown failing on the code without the fix before it counts. A repository's tests also pass in its real CI environment (`ci-run`).
 
 Run in tiers: format, typecheck and the tests of the code you changed on every commit; the area's browser specs while
-working; the full suite once per branch, on the head whose code is final, before merging to `main` (not per round or per fix).
+working; the full suite once per branch, on the head whose code is final (the review's fixes included), before merging to `main`; a code change after a pass means one more run on the new final head, never one per round or fix.
 A later commit that changes only comments or documentation gets format and typecheck only; the report then names the head the
-full suite ran on and the final head, with the diff showing every changed line a comment line (or only documentation files). A
+full suite ran on and the final head, with the diff showing every changed line a comment line (or only documentation files no code reads). A
 code token, test title or a string a test or the app matches on is not comment-only. Full CI runs on the home server with `ci-run`: on request, or from a project's pre-push hook where it starts one; it never blocks a push.
 
 ## Formatting
@@ -156,7 +156,7 @@ A touched function is one this task wrote or changed.
 2. Measure every touched function: `node ~/repos/codingStandards/measure/measure.js <files>`. Never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, same thresholds.
 3. Readability pass on each touched function, checking Explicit over implicit and Duplication. A clean measure only means small, not
    readable; the `Magic` column (bare numbers, bitwise operators) shows where to look first. Refactor to these rules, then
-   rerun the tests and remeasure. Never split code into something harder to read just to meet a limit.
+   rerun the affected tests and remeasure. Never split code into something harder to read just to meet a limit.
 4. Report: the largest measurements, anything over a limit (not automatically wrong, never silent) and why it stays, the
    readability pass's findings, what you refactored and why, open judgment calls.
 
