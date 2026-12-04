@@ -148,10 +148,9 @@ Duplication is far cheaper than the wrong abstraction (Metz).
   Matt's PC and the CI container.
 - Test a documented bound at the bound itself, constructing the input that reaches it; random sampling does not test a bound.
 - Run in tiers: format, typecheck and the tests the change can affect on every commit; the area's browser specs while
-  working; the full suite once per branch, on the head whose code is final (the review's fixes included), before merging to `main`; a code change after a pass means one more run on the new final head, never one per round or fix. A later commit that changes only comments or documentation gets format and typecheck only; the report then names
+  working; the full suite only in the night run or when Matt asks, never one per round or fix; `main` does not move by day, and the night run merges the branches Matt marked done once the full suite passes on the combined candidate. A later commit that changes only comments or documentation gets format and typecheck only; the report then names
   the head the full suite ran on and the final head, with the diff showing every changed line a comment line (or only
-  documentation files no code reads). A code token, test title or a string a test or the app matches on is not comment-only. Full CI runs on the home server with `ci-run`: on request, or from a project's pre-push hook
-  where it starts one; it never blocks a push. Commands are in the project's CLAUDE.md.
+  documentation files no code reads). A code token, test title or a string a test or the app matches on is not comment-only. Full CI runs on the home server with `ci-run`: in the night run, or when Matt asks; it never blocks a push. Commands are in the project's CLAUDE.md.
 
 ## Formatting
 
@@ -227,7 +226,7 @@ Change only what the task asks. A fix or cleanup the task does not need is raise
 Code is not finished when the tests pass. Before presenting any change that touches code (a commit proposal, a handoff, a
 task's final report), in this order. A touched function is one this task wrote or changed.
 
-1. Format, typecheck and the tests the change can affect pass (the full suite runs once per branch, as the testing tiers say).
+1. Format, typecheck and the tests the change can affect pass (the full suite runs in the night run or when Matt asks, as the testing tiers say).
 2. Measure every touched function with `node ~/repos/codingStandards/measure/measure.js` (see the repo's README.md);
    never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, at the same thresholds.
    Thresholds: 20 lines of code (no blanks or comments), cognitive complexity 10, nesting depth 2, 3 parameters. Over a
