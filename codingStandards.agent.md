@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit 9e9b1b15caa4889f19be58a1d1f905abc059bd6b. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit 9cfe155ae55041242ef30efeaf1ed7d73d455bcf. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`; the full file is the source of truth: when a rule here is
 unclear, read it there (and `exemplars.md` beside it). A project's CLAUDE.md adds only its specifics.
