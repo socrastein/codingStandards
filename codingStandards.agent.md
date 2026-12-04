@@ -95,7 +95,7 @@ Never delete, skip or weaken a test to make it pass, and never special-case code
 
 Fake what is dangerous or slow (secrets, root, live firewalls, Docker, the network, destructive commands), with fakes of the real shape. Call the code under test through the entry point its real caller uses, never a shortcut into its inside. A safety test is shown failing on the code without the fix before it counts. A repository's tests also pass in its real CI environment (`ci-run`).
 
-Run in tiers: format, typecheck and the tests of the code you changed on every commit; the area's browser specs while
+Run in tiers: format, typecheck and the tests the change can affect on every commit; the area's browser specs while
 working; the full suite once per branch, on the head whose code is final (the review's fixes included), before merging to `main`; a code change after a pass means one more run on the new final head, never one per round or fix.
 A later commit that changes only comments or documentation gets format and typecheck only; the report then names the head the
 full suite ran on and the final head, with the diff showing every changed line a comment line (or only documentation files no code reads). A

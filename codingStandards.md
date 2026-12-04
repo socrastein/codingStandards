@@ -147,7 +147,7 @@ Duplication is far cheaper than the wrong abstraction (Metz).
 - A repository's tests also pass in its real CI environment (`ci-run`), since stand-ins cannot catch differences between
   Matt's PC and the CI container.
 - Test a documented bound at the bound itself, constructing the input that reaches it; random sampling does not test a bound.
-- Run in tiers: format, typecheck and the tests of the code you changed on every commit; the area's browser specs while
+- Run in tiers: format, typecheck and the tests the change can affect on every commit; the area's browser specs while
   working; the full suite once per branch, on the head whose code is final (the review's fixes included), before merging to `main`; a code change after a pass means one more run on the new final head, never one per round or fix. A later commit that changes only comments or documentation gets format and typecheck only; the report then names
   the head the full suite ran on and the final head, with the diff showing every changed line a comment line (or only
   documentation files no code reads). A code token, test title or a string a test or the app matches on is not comment-only. Full CI runs on the home server with `ci-run`: on request, or from a project's pre-push hook
