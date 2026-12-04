@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit 587f62c48ae29e78b05416445eccb6e62b196eeb. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit 73220024fe0bc0f92f616dc80ae819c93aefd463. Update checklist: README.md. -->
 
 The short form of `~/repos/codingStandards/codingStandards.md`; the full file is the source of truth: when a rule here is
 unclear, read it there (and `exemplars.md` beside it). A project's CLAUDE.md adds only its specifics.
@@ -96,9 +96,9 @@ Never delete, skip or weaken a test to make it pass, and never special-case code
 Fake what is dangerous or slow (secrets, root, live firewalls, Docker, the network, destructive commands), with fakes of the real shape. Call the code under test through the entry point its real caller uses, never a shortcut into its inside. A safety test is shown failing on the code without the fix before it counts. A repository's tests also pass in its real CI environment (`ci-run`).
 
 Run in tiers: format, typecheck and the tests the change can affect on every commit; the area's browser specs while
-working; the full suite only in the night run or when Matt asks, never one per round or fix; `main` does not move by day, and the night run merges the branches Matt marked done once the full suite passes on the combined candidate.
+working; the full checks (`npm run ci:full`, `ci-run` with a commit, a rehearsal, a burn-in) only in the night run or when Matt asks, never one per round or fix; `main` does not move by day, and the night run merges the branches Matt marked done once the full suite passes on the combined candidate.
 A later commit that changes only comments or documentation gets format and typecheck only; the report then names the head the
-full suite ran on and the final head, with the diff showing every changed line a comment line (or only documentation files no code reads). A
+full suite ran on (the night candidate's head) and the final head, with the diff showing every changed line a comment line (or only documentation files no code reads). A
 code token, test title or a string a test or the app matches on is not comment-only. Full CI runs on the home server with `ci-run`: in the night run, or when Matt asks; it never blocks a push.
 
 ## Formatting
