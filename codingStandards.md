@@ -147,8 +147,11 @@ Duplication is far cheaper than the wrong abstraction (Metz).
 - A repository's tests also pass in its real CI environment (`ci-run`), since stand-ins cannot catch differences between
   Matt's PC and the CI container.
 - Test a documented bound at the bound itself, constructing the input that reaches it; random sampling does not test a bound.
-- Run in tiers: format, typecheck and unit tests on every commit; the area's browser specs while working, the full suite
-  before merging to `main`. Full CI runs on the home server with `ci-run`: on request, or from a project's pre-push hook
+- Run in tiers: format, typecheck and the tests of the code you changed on every commit; the area's browser specs while
+  working; the full suite once per branch, on the head whose code is final, before merging to `main` (not per round or per
+  fix). A later commit that changes only comments or documentation gets format and typecheck only; the report then names
+  the head the full suite ran on and the final head, with the diff showing every changed line a comment line (or only
+  documentation files). A code token, test title or a string a test or the app matches on is not comment-only. Full CI runs on the home server with `ci-run`: on request, or from a project's pre-push hook
   where it starts one; it never blocks a push. Commands are in the project's CLAUDE.md.
 
 ## Formatting
@@ -225,7 +228,7 @@ Change only what the task asks. A fix or cleanup the task does not need is raise
 Code is not finished when the tests pass. Before presenting any change that touches code (a commit proposal, a handoff, a
 task's final report), in this order. A touched function is one this task wrote or changed.
 
-1. Format, typecheck and tests pass.
+1. Format, typecheck and the tests the change can affect pass (the full suite runs once per branch, as the testing tiers say).
 2. Measure every touched function with `node ~/repos/codingStandards/measure/measure.js` (see the repo's README.md);
    never estimate. It has no Python mode: measure Python with complexipy plus a small `ast` script, at the same thresholds.
    Thresholds: 20 lines of code (no blanks or comments), cognitive complexity 10, nesting depth 2, 3 parameters. Over a
