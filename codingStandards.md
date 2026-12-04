@@ -148,8 +148,8 @@ Duplication is far cheaper than the wrong abstraction (Metz).
   Matt's PC and the CI container.
 - Test a documented bound at the bound itself, constructing the input that reaches it; random sampling does not test a bound.
 - Run in tiers: format, typecheck and the tests the change can affect on every commit; the area's browser specs while
-  working; the full suite only in the night run or when Matt asks, never one per round or fix; `main` does not move by day, and the night run merges the branches Matt marked done once the full suite passes on the combined candidate. A later commit that changes only comments or documentation gets format and typecheck only; the report then names
-  the head the full suite ran on and the final head, with the diff showing every changed line a comment line (or only
+  working; the full checks (`npm run ci:full`, `ci-run` with a commit, a rehearsal, a burn-in) only in the night run or when Matt asks, never one per round or fix; `main` does not move by day, and the night run merges the branches Matt marked done once the full suite passes on the combined candidate. A later commit that changes only comments or documentation gets format and typecheck only; the report then names
+  the head the full suite ran on (the night candidate's head) and the final head, with the diff showing every changed line a comment line (or only
   documentation files no code reads). A code token, test title or a string a test or the app matches on is not comment-only. Full CI runs on the home server with `ci-run`: in the night run, or when Matt asks; it never blocks a push. Commands are in the project's CLAUDE.md.
 
 ## Formatting
