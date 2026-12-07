@@ -9,8 +9,8 @@ rules on real code: for an unclear rule, read the exemplars.
 does and why, opening nothing else. Clear beats short.
 
 **Reader: Matt in six months.** Fluent in JS/TS, Vue, Node, SQL, Python; knows the business; has forgotten this code's
-decisions. Explain what he doesn't know (decisions, business rules, outside knowledge, surprises), never what he does
-(language, stdlib, idioms, what names say).
+decisions. Write for that reader, no lower. Explain what he doesn't know (decisions, business rules, outside knowledge,
+surprises), never what he does (language, stdlib, idioms, what names say).
 
 Conflicts: earlier wins: (1) reads like prose, (2) explicit, (3) small functions, (4) DRY only when obviously right, (5)
 performance only where measured to matter.
@@ -24,7 +24,7 @@ named at the right level. Catches, among others:
   `const weightInPounds = toPounds(weight, isMetric)`, then `if (isWithin(weightInPounds, RANGE))`. Short obvious chains
   are fine.
 - A `case` doing more than one short thing (a value or one call): make it a named handler.
-- Hidden state in a `map`/`filter` callback: use `for…of`, state named and commented.
+- A `map`/`filter` callback that mutates outside state: use `for…of`, state named and commented.
 - A condition whose meaning isn't plain: short comment on its `if`, or a name if used more than once. A name must be
   true in its context: `isTeen` for 11 to 13 is wrong, because 14 is a teen too.
 - Cleverness (a `reduce` picking a winner, chained ternaries, a regex doing three jobs, a `??` lookup object where a
