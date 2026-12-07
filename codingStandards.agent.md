@@ -1,6 +1,6 @@
 # Coding standards (agent edition)
 
-<!-- Edited by hand from codingStandards.md as of commit a66f762b852e842c3a38417dd751279dc873df1c. Update checklist: README.md. -->
+<!-- Edited by hand from codingStandards.md as of commit ac3ff10404f5883c0dc392b908273d24debb6d2a. Update checklist: README.md. -->
 
 Short form of `~/repos/codingStandards/codingStandards.md`. The full file is the source of truth: when a rule is unclear, read it there and `exemplars.md` beside it. A project's CLAUDE.md adds only its specifics.
 
@@ -83,7 +83,7 @@ Prettier in every JS/TS/Vue/CSS/JSON/Markdown project. If missing, set up: `prin
 - Search bar: the library's `SearchCard`, on a card. "Showing X of Y things" at its top, then the bar with a magnifying glass, "Search" placeholder (or what it searches), no visible label, an x on the right to clear it.
 - Nothing moves when a control appears or changes mode: reserve its space (`visibility: hidden`, not `display: none`); measure positions in a test or screenshot, never eyeball.
 - Destructive action: warning style, asks first. Only the confirmation's button is the danger style (confirming something harmless, such as send, copy or apply: primary style). Removing something in an unsaved form: one click (Cancel would discard it anyway), still warning style. The label carries the meaning; colour is never the only cue.
-- Public pages (private tools exempt): WCAG 2.2 AA, verified with axe; theme tokens only, never hard-coded colours; a contrast regression is a bug. Semantic HTML, labeled controls, fieldset and legend for groups, errors tied to and announced at fields, keyboard and visible focus, focus moved on content change, correct autocomplete and inputmode, not colour alone, reduced motion, real alt text.
+- Public pages (private tools exempt): WCAG 2.2 AA, verified with axe; theme tokens only, never hard-coded colours; a contrast regression is a bug. Semantic HTML, labeled controls, fieldset and legend for groups, errors tied to fields and announced, keyboard and visible focus, focus moved on content change, correct autocomplete and inputmode, not colour alone, reduced motion, real alt text.
 - Public pages: Krug's "Don't Make Me Think"; one main action per page; check with the trunk test. Suggest copy cuts; the words stay Matt's.
 - Flag accessibility or usability gaps in public-page UI you touch; offer fixes as cleanups.
 
